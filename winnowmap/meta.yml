@@ -1,0 +1,37 @@
+name: winnowmap_winnowmap
+description: |
+  Align long reads with Winnowmap and produce a coordinate-sorted, indexed BAM.
+keywords:
+  - alignment
+  - long reads
+  - bam
+tools:
+  - winnowmap:
+      description: Align long reads using weighted minimizers.
+  - samtools:
+      description: Sort and index the BAM.
+
+input:
+  - reads:
+      type: map/file
+      description: |
+        Sample metadata and one FASTQ or FASTA file, optionally gzip-compressed.
+        Set meta.id for the read group and output filenames. Optional meta.preset
+        and meta.platform select the mapping preset and read-group platform.
+      pattern: "tuple val(meta), path(reads)"
+  - reference:
+      type: file
+      description: |
+        Reference FASTA and its plain-text list of high-frequency k-mers.
+        The list must use the same k-mer size as the mapping preset.
+      pattern: "tuple path(fasta), path(repetitive_kmers)"
+
+output:
+  - bam:
+      type: map/file
+      description: |
+        Sample metadata, coordinate-sorted BAM and its BAI index.
+      pattern: "tuple val(meta), path(*.sorted.bam), path(*.sorted.bam.bai)"
+
+authors:
+  - "EIT Generative Biology Institute"

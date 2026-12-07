@@ -1,15 +1,13 @@
-process WINNOWMAP {
-    // tag "${meta.id}"
+include { WINNOWMAP_WINNOWMAP } from './winnowmap/main'
 
-    input:
-    // TODO: declare inputs, e.g. tuple val(meta), path(reads)
+workflow WINNOWMAP {
+    take:
+    reads
+    reference
 
-    output:
-    // TODO: declare outputs, e.g. tuple val(meta), path("*.out"), emit: out
+    main:
+    WINNOWMAP_WINNOWMAP(reads, reference)
 
-    script:
-    def args = task.ext.args ?: ''
-    """
-    # TODO: winnowmap command
-    """
+    emit:
+    bam = WINNOWMAP_WINNOWMAP.out.bam
 }
